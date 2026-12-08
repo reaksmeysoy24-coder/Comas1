@@ -1,0 +1,16 @@
+services:
+
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    volumes:
+      - .:/app # live source code from your machine
+      - gradle-cache:/root/.gradle # keep downloaded dependencies
+      - build:/app/build # container's build output, separate from your machine
+      - dotgradle:/app/.gradle
+
+volumes:
+  gradle-cache:
+  build:
+  dotgradle:
