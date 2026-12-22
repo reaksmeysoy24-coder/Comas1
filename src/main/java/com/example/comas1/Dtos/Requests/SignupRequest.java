@@ -22,5 +22,7 @@ public record SignupRequest(
         @Size(min = 6, max = 100, message = "Confirm Password must be between 6 and 100 characters")
         String confirmPassword
 ) {
-    
+    public boolean isPasswordConfirmed() {
+        return password != null && password.equals(confirmPassword);
+    }
 }
